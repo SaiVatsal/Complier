@@ -1,0 +1,35 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:ui
+      - run: docker compose config --quiet
+      - run: docker build -t complierz:ci .
+      - name: Test container health
+        run: |
+          token="$(openssl rand -hex 32)"
+          docker run -d --name check --read-only --cap-drop ALL --security-opt no-new-privileges -e API_TOKEN="$token" -p 127.0.0.1:8787:8787 complierz:ci
+          trap 'docker stop check' EXIT
+          curl --fail --retry 6 --retry-connrefused http://127.0.0.1:8787/health
+          curl -fsS -H "Authorization: Bearer $token" http://127.0.0.1:8787/api/status | jq -e '.serverExecution == false'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $token" http://127.0.0.1:8787/api/run)" = "403"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: web
+          path: dist/
+          if-no-files-found: error

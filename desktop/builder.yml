@@ -1,0 +1,28 @@
+appId: app.complierz.desktop
+productName: Complierz
+directories:
+  output: release
+files:
+  - desktop/main.cjs
+  - desktop/icon.ico
+  - dist/**/*
+  - "!node_modules/**/*"
+asar: true
+npmRebuild: false
+publish: null
+win:
+  icon: desktop/icon.ico
+  signExecutable: false
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: true
+  perMachine: false
+  packElevateHelper: false
+  artifactName: Complierz-Setup-${version}-${arch}.${ext}
+portable:
+  requestExecutionLevel: user
+  artifactName: Complierz-Portable-${version}-${arch}.${ext}

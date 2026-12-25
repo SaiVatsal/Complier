@@ -1,0 +1,4 @@
+# Complierz design
+One local-first workbench serves developers who want to turn a short request into inspectable, editable, runnable code. No existing app or language list was supplied. Share the same compiler workers across a responsive web client, an Electron desktop app, and an Android WebView. Use JavaScript, TypeScript, Python and Lua. A central native compiler farm would need privileged infrastructure. Three independent native editors would duplicate behavior. Shared embedded runtimes keep editing and execution available offline on the packaged apps.
+
+Keep prompts, source, standard input and saved runs on device unless the user selects a model or calls the API directly. The model never invokes tools. Review source before running. Reject unknown requests in offline mode. Show diagnostics and allow cancellation. Limit CPU time, linear memory and output in disposable workers. Test real packages and separate build, signature and runtime evidence.

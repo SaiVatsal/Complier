@@ -1,0 +1,1 @@
+Empty workspace on Windows. Node 26, JDK 17, SDK 36, Gradle 8.13, WHPX and local Ollama models available. No Docker CLI. The emulator has source.properties but lacks package.xml, so avdmanager refuses it. Use a local AVD definition.

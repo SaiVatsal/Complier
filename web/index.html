@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:8787; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101116">
+<title>Complierz</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+<script defer src="app.js"></script>
+</head>
+<body data-screen="generate">
+<header>
+  <div class="brand"><img src="icon.png" width="33" height="33" alt="">Complierz</div>
+  <span class="slash">/</span><span class="location">Workspace</span>
+  <div class="space"></div>
+  <button id="history" title="Run history" aria-label="Run history"><i data-icon="History"></i><span>History</span></button>
+  <span class="divider"></span>
+  <button id="settings" title="Settings" aria-label="Settings"><i data-icon="Settings"></i></button>
+</header>
+<nav id="mobile" aria-label="Workspace">
+  <button data-view="generate">Generator</button>
+  <button data-view="edit">Editor</button>
+  <button data-view="result">Console</button>
+</nav>
+<main>
+  <aside>
+    <h1><i data-icon="Sparkles"></i> Code generator</h1>
+    <label for="language">Language</label>
+    <div class="choice">
+      <span class="badge"></span>
+      <select id="language"></select>
+      <i data-icon="ChevronDown"></i>
+    </div>
+    <label for="prompt">Prompt</label>
+    <div class="composer">
+      <textarea id="prompt" maxlength="2000" placeholder="Describe the program you want to write…"></textarea>
+      <div class="row">
+        <div class="engine">
+          <i data-icon="Cpu"></i>
+          <select id="engine" aria-label="Generator">
+            <option value="offline">Offline</option>
+            <option value="ai">AI server</option>
+          </select><i data-icon="ChevronDown"></i>
+        </div>
+        <div class="space"></div><small id="count"></small>
+      </div>
+    </div>
+    <button id="generate" class="primary" title="Generate code (Ctrl + Enter in the prompt)"><i data-icon="WandSparkles"></i><span>Generate code</span></button>
+    <p id="message" role="alert" hidden></p>
+    <div class="section-title">Try an example</div>
+    <div id="examples"></div>
+  </aside>
+  <section id="workspace" aria-label="Programming workspace">
+    <div id="source">
+      <div class="toolbar">
+        <div class="file"><span class="badge"></span><span id="filename"></span></div>
+        <div class="space"></div>
+        <button id="copy" title="Copy code" aria-label="Copy code"><i data-icon="Copy"></i></button>
+        <button id="expand" title="Expand editor" aria-label="Expand editor"><i data-icon="Maximize"></i></button>
+        <span class="divider"></span>
+        <button id="run" class="run" title="Run code (Ctrl + Enter)"><i data-icon="Play"></i><span>Run</span><kbd>Ctrl ↵</kbd></button>
+      </div>
+      <div id="editor"></div>
+    </div>
+    <section id="console" aria-label="Console">
+      <div class="toolbar">
+        <button id="outputTab" aria-pressed="true"><i data-icon="Terminal"></i>Output</button>
+        <button id="inputTab" aria-pressed="false"><i data-icon="TextCursorInput"></i>Input</button>
+        <div class="space"></div>
+        <span id="timing"></span>
+        <button id="stop" hidden>Stop</button>
+        <button id="clear" title="Clear output" aria-label="Clear output"><i data-icon="Trash2"></i></button>
+      </div>
+      <div id="output" tabindex="0" aria-live="polite"><pre id="stdout"></pre><pre id="stderr"></pre><div id="result"></div></div>
+      <textarea id="stdin" aria-label="Standard input" placeholder="Standard input, one value per line" maxlength="8192" hidden></textarea>
+    </section>
+  </section>
+</main>
+<footer><span class="local"><i data-icon="ShieldCheck"></i>Local sandbox</span><div class="space"></div><span id="cursor"></span><span class="encoding">UTF-8</span><span id="runtime"></span></footer>
+<dialog id="config" aria-labelledby="settingsTitle">
+  <div class="row"><h2 id="settingsTitle">Settings</h2><button class="close" aria-label="Close settings"><i data-icon="X"></i></button></div>
+  <label for="size">Editor font size</label>
+  <select id="size"><option>13</option><option>15</option><option>17</option><option>19</option></select>
+  <label for="server">AI server URL</label>
+  <input id="server" placeholder="https://your-server.example" autocomplete="off">
+  <p>AI mode sends your prompt and language to this Complierz server. Code runs on your device.</p>
+  <label for="token">Access token</label>
+  <input id="token" type="password" autocomplete="off" placeholder="Optional · kept until you close the app">
+  <p id="configError" role="alert"></p>
+  <button id="save" class="primary">Save settings</button>
+</dialog>
+<dialog id="archive" aria-labelledby="historyTitle">
+  <div class="row"><h2 id="historyTitle">Run history</h2><button class="close" aria-label="Close history"><i data-icon="X"></i></button></div>
+  <p>The last 20 runs are saved on this device. Select one to restore its code and input.</p>
+  <div id="runs"></div>
+  <button id="forget">Clear history</button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

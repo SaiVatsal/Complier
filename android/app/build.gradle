@@ -1,0 +1,68 @@
+plugins {
+    id 'com.android.application'
+}
+
+def webAssets = rootProject.file('../dist')
+def signingKeys = [
+    'COMPLIERZ_KEYSTORE',
+    'COMPLIERZ_STORE_PASSWORD',
+    'COMPLIERZ_KEY_ALIAS',
+    'COMPLIERZ_KEY_PASSWORD'
+]
+def missingKeys = signingKeys.findAll { !System.getenv(it) }
+if (missingKeys && missingKeys.size() != signingKeys.size()) {
+    throw new GradleException("Missing release signing variables: ${missingKeys.join(', ')}")
+}
+
+android {
+    namespace 'dev.complierz.app'
+    compileSdk 36
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'dev.complierz.app'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.assets.srcDirs = [webAssets]
+    }
+
+    signingConfigs {
+        if (missingKeys.isEmpty()) {
+            release {
+                storeFile rootProject.file(System.getenv('COMPLIERZ_KEYSTORE'))
+                storePassword System.getenv('COMPLIERZ_STORE_PASSWORD')
+                keyAlias System.getenv('COMPLIERZ_KEY_ALIAS')
+                keyPassword System.getenv('COMPLIERZ_KEY_PASSWORD')
+                enableV2Signing = true
+                enableV3Signing = true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (missingKeys.isEmpty()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+def verifyWebAssets = tasks.register('verifyWebAssets') {
+    doLast {
+        if (!new File(webAssets, 'index.html').isFile()) {
+            throw new GradleException('Build the web app first. Expected dist/index.html in the project root.')
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn verifyWebAssets }

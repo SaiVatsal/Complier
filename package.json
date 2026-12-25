@@ -1,0 +1,52 @@
+{
+  "name": "complierz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first programming workbench",
+  "author": "Complierz",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server/start.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:ui": "node test/ui.mjs",
+    "bench": "node scripts/bench.mjs",
+    "windows": "npm run build && electron-builder --win --x64 --config desktop/builder.yml",
+    "windows:publisher": "npm run build && electron-builder --win --x64 --config desktop/publisher.cjs --publish never"
+  },
+  "overrides": {
+    "semver@>=7 <7.8.6": "7.8.6",
+    "minimatch@>=7 <11.0.8": "11.0.13",
+    "tar": "8.1.8"
+  },
+  "dependencies": {
+    "@antonz/lua-wasi": "5.4.6",
+    "@antonz/python-wasi": "3.12.0",
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@jitl/quickjs-singlefile-cjs-release-sync": "0.32.0",
+    "quickjs-emscripten-core": "0.32.0",
+    "sucrase": "3.35.1"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/legacy-modes": "6.5.5",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@lezer/highlight": "1.2.5",
+    "@resvg/resvg-js": "2.6.2",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "lucide": "1.96.0",
+    "playwright-core": "1.66.0"
+  }
+}

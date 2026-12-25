@@ -1,0 +1,22 @@
+services:
+  workbench:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      API_TOKEN: ${API_TOKEN:-}
+      API_TOKENS: ${API_TOKENS:-}
+      SERVER_EXECUTION: ${SERVER_EXECUTION:-false}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 1024m
+    cpus: 2
+    restart: unless-stopped

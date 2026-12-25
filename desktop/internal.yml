@@ -1,0 +1,12 @@
+extends: ./desktop/builder.yml
+directories:
+  output: release/internal-windows
+win:
+  signExecutable: true
+  signtoolOptions:
+    sign: ./desktop/internal-sign.cjs
+    signingHashAlgorithms: [sha256]
+nsis:
+  artifactName: Complierz-Internal-Setup-${version}-${arch}.${ext}
+portable:
+  artifactName: Complierz-Internal-Portable-${version}-${arch}.${ext}
